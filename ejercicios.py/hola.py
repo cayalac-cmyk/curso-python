@@ -1,0 +1,9 @@
+print("Hola","agro")
+print("Hola,mundo")
+area=2.5
+rendimiento=4
+nombre="maiz"
+print(type(area))
+print(type(rendimiento))
+print(type(nombre))
+total_produccion
