@@ -17,8 +17,8 @@ elif eficiencia < 0 or eficiencia > 1:
 else:
   cap_efectiva=ancho_m*vel_km_h/10*eficiencia
   hora= area_ha/ cap_efectiva
-  print("Capacidad efectiva (ha):",round(cap_efectiva,2))
-  print("Hora de trabajo",round(hora,2))
+  print("Capacidad efectiva (ha/h):",round(cap_efectiva,2))
+  print("Hora de trabajo:",round(hora,2))
 
   
 
