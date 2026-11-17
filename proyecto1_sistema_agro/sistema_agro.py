@@ -1,12 +1,14 @@
 #Sistema de Planificacion, registro y mecanizacion agropecuaria 
 # version 0.1 - sesion 2 
-print("===SISTEMA AGRO V 0.1 ===")
+print("===SISTEMA AGRO V 0.2 ===")
 
 #---Registro de la unidad productiva----
 
 nombre_unidad= input("Ingrese el nombre de la unidad productiva:")
 area_ha=float(input("Ingrese el area de la unidad productiva (en hectareas)"))
 rendimiento_t_ha=float(input("Ingrese el rendimiento esperado(en toneladas por hectarea):"))
+pendiente=float(input("Inrese la pedndiente del lote en porcentaje "))
+textu
 
 # -----Registro de la maquinaria-----
 nombre_maquina=input("Ingrese el nombre de la maquinaria ")
@@ -15,13 +17,35 @@ vel_kmh=float(input("Ingrese la velocidad de trabajo (en km/h):"))
 eficiencia=float(input("Ingrese la eficiencia de la maquinaria(en porcentaje,entre 0 y 1):"))
 costo_hora=float(input("Ingrese el costo por hora de operacion de la maquina"))
 
-#----Calculos----
-productividad_t=area_ha*rendimiento_t_ha
-capacidad_teorica=ancho_m*vel_kmh/10
-cap_efectiva=capacidad_teorica*eficiencia
-horas=area_ha / cap_efectiva
-costo_total=horas*costo_hora
-costo_ha=costo_total / area_ha
+# Validacion de datos 
+
+if area_ha <=0:
+    print("Error:area invalida")
+
+elif vel_kmh <=0:
+    print("Error: velocidad invalida")
+
+elif eficiencia < 0 or eficiencia > 1:
+    print("Error: eficiencia invalida")
+
+else:
+    #----Calculos----
+    productividad_t=area_ha*rendimiento_t_ha
+    capacidad_teorica=ancho_m*vel_kmh/10
+    cap_efectiva=capacidad_teorica*eficiencia
+    horas=area_ha / cap_efectiva
+    costo_total=horas*costo_hora
+    costo_ha=costo_total / area_ha
+    # --- clasifiacion lote por tamaño---
+    if area_ha < 1:
+
+
+     
+
+
+
+
+
 
 # Resultados
 print()
