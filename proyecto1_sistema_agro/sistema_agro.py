@@ -1,5 +1,5 @@
 #Sistema de Planificacion, registro y mecanizacion agropecuaria 
-# version 0.1 - sesion 2 
+# version 0.2 - sesion 3 
 print("===SISTEMA AGRO V 0.2 ===")
 
 #---Registro de la unidad productiva----
@@ -8,7 +8,7 @@ nombre_unidad= input("Ingrese el nombre de la unidad productiva:")
 area_ha=float(input("Ingrese el area de la unidad productiva (en hectareas)"))
 rendimiento_t_ha=float(input("Ingrese el rendimiento esperado(en toneladas por hectarea):"))
 pendiente=float(input("Inrese la pedndiente del lote en porcentaje "))
-textu
+textura=input("Textura del suelo (en minusculas): ").lower()
 
 # -----Registro de la maquinaria-----
 nombre_maquina=input("Ingrese el nombre de la maquinaria ")
@@ -36,25 +36,43 @@ else:
     horas=area_ha / cap_efectiva
     costo_total=horas*costo_hora
     costo_ha=costo_total / area_ha
-    # --- clasifiacion lote por tamaño---
+    # clasificacion del lote por tamaño 
     if area_ha < 1:
+        clasificacion= "Lote pequeño"
+
+    elif area_ha < 5:
+        clasificacion="Lote Mediano"
+
+    else:
+        clasificacion="Lote grande"
+
+    # Maquinaria Recomendada
+
+    if pendiente > 30:
+        maq_recomendada = "Labor Manual"
+
+    elif pendiente > 15:
+        maq_recomendada = "Motocultor"
+
+    elif textura == "arcilloso":
+        maq_recomendada= "Tractor Liviano"
+
+    else:
+        maq_recomendada="Tractor estandar "
+    
 
 
-     
 
-
-
-
-
-
-# Resultados
-print()
-print("Resumen")
-print("Unidad productiva:", nombre_unidad)
-print("Area (ha)",area_ha)
-print("Produccion esperada (t):",productividad_t)
-print("Maquina",nombre_maquina)
-print("Capacidad efectiva (ha/h)", cap_efectiva)
-print("Horas requeridas",horas)
-print("Costo total",costo_total)
-print("Costo por hectarea:",costo_ha)
+    # Resultados
+    print()
+    print("===Resumen===")
+    print("Unidad productiva:", nombre_unidad)
+    print("Area (ha):",area_ha)
+    print("Clasificacion del lote:",clasificacion)
+    print("Produccion esperada (t):",productividad_t)
+    print("Maquina:" ,nombre_maquina)
+    print("Maquinaria Recomendada:",maq_recomendada)
+    print("Capacidad efectiva (ha/h)", cap_efectiva)
+    print("Horas requeridas",horas)
+    print("Costo total",costo_total)
+    print("Costo por hectarea:",costo_ha)
