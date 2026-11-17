@@ -1,0 +1,65 @@
+# Ejercicio 1: Plantación forestal
+
+# Datos iniciales
+area_ha = 4
+arboles_por_ha = 1100
+mortalidad = 0.06  # 6 % expresado en decimal
+volumen_por_arbol = 0.12  # en m³
+
+# Cálculos
+total_arboles = area_ha * arboles_por_ha
+arboles_vivos = int(total_arboles * (1 - mortalidad))
+volumen_total = arboles_vivos * volumen_por_arbol
+
+# Resultados
+print(f"{arboles_vivos} árboles vivos y {volumen_total:.2f} m³.")
+
+# Ejercicio 2: Hato lechero
+
+# Datos iniciales
+vacas = 25
+consumo_diario_kg = 14
+produccion_diaria_litros = 18
+precio_litro = 1600
+dias = 30
+
+# Cálculos
+alimento_total = vacas * consumo_diario_kg * dias
+ingreso_mensual = vacas * produccion_diaria_litros * dias * precio_litro
+
+# Resultados
+print(f"{alimento_total} kg y {ingreso_mensual} pesos.")
+
+# Ejercicio 3: Riego
+
+# Datos iniciales
+lamina_mm = 25
+area_ha = 0.5
+caudal_ls = 2
+
+# Factores de conversión (pistas)
+m3_por_mm_ha = 10
+factor_ls_a_m3h = 3.6
+
+# Cálculos
+volumen_m3 = lamina_mm * area_ha * m3_por_mm_ha
+caudal_m3h = caudal_ls * factor_ls_a_m3h
+horas_riego = volumen_m3 / caudal_m3h
+
+# Resultados
+print(f"{volumen_m3} m³ y {horas_riego:.2f} horas.")
+
+# Ejercicio 4: Grados-día (con input)
+
+# Entrada de datos por teclado
+tmax = float(input("Ingrese la temperatura máxima: "))
+tmin = float(input("Ingrese la temperatura mínima: "))
+tbase = float(input("Ingrese la temperatura base del cultivo: "))
+
+# Cálculo
+grados_dia = (tmax + tmin) / 2 - tbase
+
+# Resultado
+print(f"Grados-día acumulados: {grados_dia}")
+
+# probar con 28 16 10 debe dar 12.0 
