@@ -1,78 +1,116 @@
-#Sistema de Planificacion, registro y mecanizacion agropecuaria 
-# version 0.2 - sesion 3 
-print("===SISTEMA AGRO V 0.2 ===")
+# Sistema de planificación, registro y mecanización agropecuaria
+# Versión 0.3 - Sesión 4
 
-#---Registro de la unidad productiva----
+lotes = 0
+area_total = 0
+produccion_total = 0
+horas_total = 0
+combustible_total = 0
+costo_acumulado = 0
 
-nombre_unidad= input("Ingrese el nombre de la unidad productiva:")
-area_ha=float(input("Ingrese el area de la unidad productiva (en hectareas)"))
-rendimiento_t_ha=float(input("Ingrese el rendimiento esperado(en toneladas por hectarea):"))
-pendiente=float(input("Inrese la pedndiente del lote en porcentaje "))
-textura=input("Textura del suelo (en minusculas): ").lower()
+print("=== SISTEMA AGRO v0.3 ===")
 
-# -----Registro de la maquinaria-----
-nombre_maquina=input("Ingrese el nombre de la maquinaria ")
-ancho_m=float(input("Ingrese el ancho de labor (en metros )"))
-vel_kmh=float(input("Ingrese la velocidad de trabajo (en km/h):"))
-eficiencia=float(input("Ingrese la eficiencia de la maquinaria(en porcentaje,entre 0 y 1):"))
-costo_hora=float(input("Ingrese el costo por hora de operacion de la maquina"))
+while True:
+    # --- Registro de la unidad productiva ---
+    nombre_unidad = input("Nombre de la unidad productiva: ")
 
-# Validacion de datos 
+    while True:
+        area_ha = float(input("Área (ha): "))
+        if area_ha > 0:
+            break
+        else:
+            print("Error: el área debe ser mayor que 0.")
 
-if area_ha <=0:
-    print("Error:area invalida")
+    rendimiento_t_ha = float(input("Rendimiento esperado (t/ha): "))
+    pendiente = float(input("Pendiente del terreno (%): "))
+    textura = input("Textura del suelo (en minúsculas): ").strip().lower()
 
-elif vel_kmh <=0:
-    print("Error: velocidad invalida")
+    # --- Registro de la maquinaria ---
+    nombre_maquina = input("Nombre de la máquina: ")
+    ancho_m = float(input("Ancho de labor (m): "))
 
-elif eficiencia < 0 or eficiencia > 1:
-    print("Error: eficiencia invalida")
+    while True:
+        vel_kmh = float(input("Velocidad de trabajo (km/h): "))
+        if vel_kmh > 0:
+            break
+        else:
+            print("Error: la velocidad debe ser mayor que 0.")
 
-else:
-    #----Calculos----
-    productividad_t=area_ha*rendimiento_t_ha
-    capacidad_teorica=ancho_m*vel_kmh/10
-    cap_efectiva=capacidad_teorica*eficiencia
-    horas=area_ha / cap_efectiva
-    costo_total=horas*costo_hora
-    costo_ha=costo_total / area_ha
-    # clasificacion del lote por tamaño 
+    while True:
+        eficiencia = float(input("Eficiencia de campo (entre 0 y 1): "))
+        if 0 < eficiencia <= 1:
+            break
+        else:
+            print("Error: la eficiencia debe estar entre 0 y 1.")
+
+    costo_hora = float(input("Costo por hora de la máquina ($): "))
+    consumo_l_h = float(input("Consumo de combustible (L/h): "))
+
+    # --- Cálculos del lote ---
+    produccion_t = area_ha * rendimiento_t_ha
+    cap_teorica = (ancho_m * vel_kmh) / 10
+    cap_efectiva = cap_teorica * eficiencia
+    horas = area_ha / cap_efectiva
+    costo = horas * costo_hora
+    costo_ha = costo / area_ha
+    combustible = horas * consumo_l_h
+
+    # --- Clasificación del lote por tamaño ---
     if area_ha < 1:
-        clasificacion= "Lote pequeño"
-
+        clasificacion = "Lote pequeño"
     elif area_ha < 5:
-        clasificacion="Lote Mediano"
-
+        clasificacion = "Lote mediano"
     else:
-        clasificacion="Lote grande"
+        clasificacion = "Lote grande"
 
-    # Maquinaria Recomendada
-
+    # --- Maquinaria recomendada ---
     if pendiente > 30:
-        maq_recomendada = "Labor Manual"
-
+        maq_recomendada = "Labor manual"
     elif pendiente > 15:
         maq_recomendada = "Motocultor"
-
     elif textura == "arcilloso":
-        maq_recomendada= "Tractor Liviano"
-
+        maq_recomendada = "Tractor liviano"
     else:
-        maq_recomendada="Tractor estandar "
-    
+        maq_recomendada = "Tractor estándar"
 
-
-
-    # Resultados
+    # --- Resumen del lote ---
     print()
-    print("===Resumen===")
-    print("Unidad productiva:", nombre_unidad)
-    print("Area (ha):",area_ha)
-    print("Clasificacion del lote:",clasificacion)
-    print("Produccion esperada (t):",productividad_t)
-    print("Maquina:" ,nombre_maquina)
-    print("Maquinaria Recomendada:",maq_recomendada)
-    print("Capacidad efectiva (ha/h)", cap_efectiva)
-    print("Horas requeridas",horas)
-    print("Costo total",costo_total)
-    print("Costo por hectarea:",costo_ha)
+    print("=== RESUMEN ===")
+    print("Unidad:", nombre_unidad)
+    print("Área (ha):", area_ha)
+    print("Clasificación del lote:", clasificacion)
+    print("Producción esperada (t):", round(produccion_t, 2))
+    print("Máquina:", nombre_maquina)
+    print("Maquinaria recomendada:", maq_recomendada)
+    print("Capacidad efectiva (ha/h):", round(cap_efectiva, 2))
+    print("Horas de trabajo:", round(horas, 2))
+    print("Combustible (L):", round(combustible, 2))
+    print("Costo total ($):", round(costo))
+    print("Costo por hectárea ($):", round(costo_ha))
+
+    # --- Acumuladores ---
+    lotes = lotes + 1
+    area_total = area_total + area_ha
+    produccion_total = produccion_total + produccion_t
+    horas_total = horas_total + horas
+    combustible_total = combustible_total + combustible
+    costo_acumulado = costo_acumulado + costo
+
+    print()
+    otro = input("¿Desea agregar otro lote? (si/no): ").strip().lower()
+    if otro == "no":
+        break
+
+print()
+print("=== RESUMEN GENERAL ===")
+print("Lotes registrados:", lotes)
+print("Área total (ha):", round(area_total, 2))
+print("Producción total (t):", round(produccion_total, 2))
+print("Horas totales:", round(horas_total, 1))
+print("Combustible total (L):", round(combustible_total, 2))
+print("Costo total ($):", round(costo_acumulado))
+print("Costo por hectárea ($):", round(costo_acumulado / area_total))
+        
+    
+        
+    
