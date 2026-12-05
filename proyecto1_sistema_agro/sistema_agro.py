@@ -1,6 +1,22 @@
 # Sistema de planificación, registro y mecanización agropecuaria
 # Versión 0.5 - Proyecto 1 (Final)
 
+# --- Función auxiliar de validación ---
+def pedir_float(mensaje, mayor_que=None, maximo=None):
+    while True:
+        try:
+            valor = float(input(mensaje))
+            if mayor_que is not None and valor <= mayor_que:
+                print(f"Error: el valor debe ser mayor que {mayor_que}.")
+                continue
+            if maximo is not None and valor > maximo:
+                print(f"Error: el valor no puede ser mayor que {maximo}.")
+                continue
+            return valor
+        except ValueError:
+            print("Error: ingrese un número válido.")
+
+
 # --- Definición de clases ---
 class MaquinaAgricola:
     def __init__(self, nombre_maquina, ancho_m, vel_kmh, eficiencia, costo_hora, consumo_l_h):
@@ -76,39 +92,19 @@ print("=== SISTEMA AGRO v0.5 ===")
 # 1. Ciclo de registro
 while True:
     print()
-    nombre_unidad = input("Nombre de la unidad productiva: ")
-
-    while True:
-        area_ha = float(input("Área (ha): "))
-        if area_ha > 0:
-            break
-        else:
-            print("Error: el área debe ser mayor que 0.")
-
-    rendimiento_t_ha = float(input("Rendimiento esperado (t/ha): "))
-    pendiente = float(input("Pendiente del terreno (%): "))
+    nombre_unidad = input("Nombre de la unidad productiva: ").strip()
+    area_ha = pedir_float("Área (ha): ", mayor_que=0)
+    rendimiento_t_ha = pedir_float("Rendimiento esperado (t/ha): ", mayor_que=-0.0001)
+    pendiente = pedir_float("Pendiente del terreno (%): ", mayor_que=-0.0001)
     textura = input("Textura del suelo (en minúsculas): ").strip().lower()
 
     # Datos de la maquinaria
-    nombre_maquina = input("Nombre de la máquina: ")
-    ancho_m = float(input("Ancho de labor (m): "))
-
-    while True:
-        vel_kmh = float(input("Velocidad de trabajo (km/h): "))
-        if vel_kmh > 0:
-            break
-        else:
-            print("Error: la velocidad debe ser mayor que 0.")
-
-    while True:
-        eficiencia = float(input("Eficiencia de campo (entre 0 y 1): "))
-        if 0 < eficiencia <= 1:
-            break
-        else:
-            print("Error: la eficiencia debe estar entre 0 y 1.")
-
-    costo_hora = float(input("Costo por hora de la máquina ($): "))
-    consumo_l_h = float(input("Consumo de combustible (L/h): "))
+    nombre_maquina = input("Nombre de la máquina: ").strip()
+    ancho_m = pedir_float("Ancho de labor (m): ", mayor_que=0)
+    vel_kmh = pedir_float("Velocidad de trabajo (km/h): ", mayor_que=0)
+    eficiencia = pedir_float("Eficiencia de campo (entre 0 y 1): ", mayor_que=0, maximo=1)
+    costo_hora = pedir_float("Costo por hora de la máquina ($): ", mayor_que=-0.0001)
+    consumo_l_h = pedir_float("Consumo de combustible (L/h): ", mayor_que=-0.0001)
 
     # Creación de objetos y almacenamiento en la lista
     maq = MaquinaAgricola(nombre_maquina, ancho_m, vel_kmh, eficiencia, costo_hora, consumo_l_h)
@@ -117,7 +113,7 @@ while True:
 
     print()
     otro = input("¿Agregar otro lote? (s/n): ").strip().lower()
-    if otro == "n" or otro == "no":
+    if otro in ("n", "no"):
         break
 
 # 2. Recorrido de la lista de objetos para resúmenes individuales y acumuladores
@@ -127,6 +123,7 @@ horas_total = 0
 combustible_total = 0
 costo_acumulado = 0
 mayor = lotes[0]
+mayor_prod = mayor.produccion_t()
 
 for lote in lotes:
     prod = lote.produccion_t()
@@ -142,12 +139,12 @@ for lote in lotes:
     print("Clasificación del lote:", lote.clasificacion())
     print("Producción esperada (t):", round(prod, 2))
     print("Máquina:", lote.maquina.nombre_maquina)
-    print("Maquinaria recomendada:", lote.maquinaria_recomendada())
+    print("Maquinaria recomendada:", lote.maquina.maquinaria_recomendada() if hasattr(lote.maquina, "maquinaria_recomendada") else lote.maquinaria_recomendada())
     print("Capacidad efectiva (ha/h):", round(lote.maquina.cap_efectiva(), 2))
     print("Horas de trabajo:", round(horas, 2))
     print("Combustible (L):", round(combustible, 2))
-    print("Costo total ($):", round(costo))
-    print("Costo por hectárea ($):", round(costo_ha))
+    print("Costo total ($):", round(costo, 2))
+    print("Costo por hectárea ($):", round(costo_ha, 2))
 
     # Acumuladores generales
     area_total += lote.area_ha
@@ -157,8 +154,9 @@ for lote in lotes:
     costo_acumulado += costo
 
     # Verificación del lote de mayor producción
-    if prod > mayor.produccion_t():
+    if prod > mayor_prod:
         mayor = lote
+        mayor_prod = prod
 
 # 3. Resumen general final
 rendimiento_promedio = produccion_total / area_total
